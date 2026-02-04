@@ -1,0 +1,65 @@
+{
+  "page_setup": {
+    "format": [
+      595.35,
+      841.95
+    ],
+    "orientation": "portrait",
+    "scale": 1.3
+  },
+  "pages": [
+    {
+      "version": "4.3.0",
+      "objects": [
+        {
+          "type": "i-text",
+          "version": "4.3.0",
+          "originX": "left",
+          "originY": "top",
+          "left": 505,
+          "top": 161.2,
+          "width": 80.2,
+          "height": 18.08,
+          "fill": "#212121",
+          "stroke": null,
+          "strokeWidth": 1,
+          "strokeDashArray": null,
+          "strokeLineCap": "butt",
+          "strokeDashOffset": 0,
+          "strokeLineJoin": "miter",
+          "strokeMiterLimit": 4,
+          "scaleX": 1,
+          "scaleY": 1,
+          "angle": 0,
+          "flipX": false,
+          "flipY": false,
+          "opacity": 1,
+          "shadow": null,
+          "visible": true,
+          "backgroundColor": "",
+          "fillRule": "nonzero",
+          "paintFirst": "fill",
+          "globalCompositeOperation": "source-over",
+          "skewX": 0,
+          "skewY": 0,
+          "text": "Sample Text",
+          "fontSize": 16,
+          "fontWeight": "normal",
+          "fontFamily": "Times New Roman",
+          "fontStyle": "normal",
+          "lineHeight": 1.16,
+          "underline": false,
+          "overline": false,
+          "linethrough": false,
+          "textAlign": "left",
+          "textBackgroundColor": "",
+          "charSpacing": 0,
+          "annotationDate": "10-28-2024 19:35 +03:00",
+          "id": 739134,
+          "author": "Mehmet Eslik",
+          "styles": {}
+        }
+      ]
+    }
+  ]
+}

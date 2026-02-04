@@ -1,0 +1,53 @@
+version: '3.9'
+
+services:
+  frontend:
+    container_name: adameksik-frontend
+    build: ./frontend
+    ports:
+      - "3001:3000"
+    stdin_open: true
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - adameksik-network
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+
+  backend:
+    container_name: adameksik-backend
+    restart: always
+    build: ./backend
+    ports:
+      - "9002:9003"
+    depends_on:
+      - database
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - adameksik-network
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+
+  database:
+    image: mongo:7.0
+    container_name: adameksik-db
+    ports:
+      - "27021:27017"
+    volumes:
+      - mongo_backup:/data/db
+    networks:
+      - adameksik-network
+
+volumes:
+  mongo_backup: {}
+
+networks:
+  adameksik-network:
+    driver: bridge

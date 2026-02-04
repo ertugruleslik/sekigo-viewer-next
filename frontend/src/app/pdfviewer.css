@@ -1,0 +1,580 @@
+/* PDF Viewer Styles */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f1f3f5;
+}
+
+.pdf-viewer {
+    position: relative;
+}
+
+#pdf-viewer {
+    --viewer-toolbar-height: 92px;
+}
+
+.header.viewer-toolbar {
+    height: auto;
+    border-bottom: none;
+    padding: 16px 20px;
+    background: transparent;
+}
+
+.toolbar-shell {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e6e6e6;
+    padding: 10px 14px;
+    box-shadow: 0 8px 18px rgba(17, 24, 39, 0.08);
+}
+
+.toolbar-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+#annotation-connector {
+    z-index: 999999;
+}
+
+#line-connector-root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+.horizontalLine,
+.verticalLine {
+    position: absolute;
+    background-color: red;
+}
+
+.horizontalLine {
+    height: 2px;
+}
+
+.verticalLine {
+    width: 2px;
+}
+
+.arrowHead {
+    width: 0;
+    height: 0;
+    margin-top: -4px;
+    margin-left: -2px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 5px solid red;
+}
+
+.pdf-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    overflow: auto;
+    height: calc(100vh - var(--viewer-toolbar-height));
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0;
+    padding: 0 !important;
+}
+
+.annotation-layer, .color-list {
+    display: none;
+    width: 350px;
+    background: #fff;
+    border-left: 2px solid #e1e1e1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.annotation-layer.show, .color-list.show {
+    display: block;
+}
+
+.annotation-layer-title {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.color-list label {
+    display: block;
+}
+
+.color-list label input {
+    margin-right: 10px;
+}
+
+.annotation-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.annotation-list li {
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 12px;
+    padding: 10px 15px;
+    box-shadow: 0 0 3px 0 #868e96;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.annotation-list li:hover {
+    box-shadow: 0 2px 8px rgb(132 139 147 / 18%);
+}
+
+.annotation-list li.select {
+    box-shadow: 0 4px 16px rgb(132 139 147 / 24%), 0 0 4px 0 #7e858d;
+}
+
+.cell-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.annotation-list li .icon {
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.annotation-list li .author {
+    color: #485056;
+}
+
+.annotation-list li .date {
+    opacity: .8;
+    font-size: 10px;
+    color: #868e96;
+}
+
+.annotation-list li span {
+    margin-right: 10px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.annotation-page-number {
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #868e96;
+}
+
+.annotation-length {
+    font-weight: normal;
+}
+
+.toolbar-main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.toolbar-left {
+    justify-self: start;
+}
+
+.toolbar-tools,
+.toolbar-right,
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f4f5f7;
+    border-radius: 14px;
+    border: 1px solid #e6e8ec;
+    padding: 6px;
+}
+
+.toolbar-tools {
+    justify-self: center;
+}
+
+.toolbar-right {
+    justify-self: end;
+}
+
+.tool-popover {
+    position: relative;
+}
+
+#pdf-container {
+    position: relative;
+    padding-top: 0;
+    text-align: center;
+}
+
+.pdf-canvas {
+    display: block;
+}
+
+/* PDF Text Layer Hover Styles */
+.canvas-container:hover {
+    cursor: default;
+}
+
+/* Editable text areas with dashed borders */
+.fabric-text-editable-area {
+    cursor: text !important;
+}
+
+/* Text editing styles */
+.fabric-text-editing {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+button:focus {
+    outline: 0;
+}
+
+.tool-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #e1e5ea;
+    background: #ffffff;
+    color: #1d1f22;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.tool-button i {
+    font-size: 14px;
+}
+
+.tool-button .tool-suffix {
+    margin-left: 2px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tool-button:hover {
+    background: #f0f2f5;
+}
+
+.tool-button.active {
+    background: #e6f0ff;
+    border-color: #5b9bff;
+    color: #1d5fbf;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+.tool-button.dropdown-toggle::after {
+    display: none;
+}
+
+.tool-button[data-tooltip] {
+    position: relative;
+}
+
+.tool-button[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 44px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    background: #1f2937;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 20;
+}
+
+.tool-button[data-tooltip]::before {
+    content: "";
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 6px 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent #1f2937 transparent;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 20;
+}
+
+.tool-button[data-tooltip]:hover::after,
+.tool-button[data-tooltip]:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.scale-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 999px;
+    padding: 4px 8px;
+}
+
+.brush-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e6e8ec;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+    padding: 12px;
+    width: 260px;
+    display: none;
+    z-index: 30;
+}
+
+.brush-popover.show {
+    display: block;
+    animation: brushPopoverIn 0.15s ease;
+}
+
+@keyframes brushPopoverIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.brush-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brush-colors {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.brush-color {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.brush-color.active {
+    border-color: #111827;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #111827;
+}
+
+.brush-divider {
+    height: 1px;
+    width: 100%;
+    background: #e6e8ec;
+}
+
+.brush-size {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.brush-size-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.brush-size-options {
+    display: flex;
+    gap: 8px;
+}
+
+.brush-size-button {
+    width: 44px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid #e1e5ea;
+    background: #f6f7f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.brush-size-button.active {
+    background: #e6f0ff;
+    border-color: #5b9bff;
+}
+
+.brush-size-line {
+    display: block;
+    background: #111827;
+    border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+    #pdf-viewer {
+        --viewer-toolbar-height: 140px;
+    }
+
+    .toolbar-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .toolbar-main {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .toolbar-tools,
+    .toolbar-right,
+    .zoom-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.hide {
+    display: none;
+}
+
+.show {
+    display: block !important;
+}
+
+.dropdown-menu-right {
+    right: 0;
+    left: auto;
+}
+
+#color-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.color-layer {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.color-layer:hover {
+    background: #e9ecef;
+}
+
+.color-layer.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.check-item {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 16px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.check-item input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.check-item:hover input ~ .checkmark {
+    background-color: #ccc;
+}
+
+.check-item input:not(:checked) ~ .checkmark {
+    background-color: #fff !important;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.check-item input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.check-item .checkmark:after {
+    left: 7px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+/* Canvas Styles */
+canvas, .canvas-container {
+    margin-bottom: 25px;
+}
+
+.canvas-container {
+    margin-left: auto;
+    margin-right: auto;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
